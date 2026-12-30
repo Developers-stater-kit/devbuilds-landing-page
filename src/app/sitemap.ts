@@ -1,36 +1,27 @@
 import type { MetadataRoute } from "next";
+import { PROJECTS } from "@/lib/studio/projects";
+import { SERVICES } from "@/lib/studio/services";
+import { SITE_URL } from "@/lib/studio/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://devbuilds.in",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-    {
-      url: "https://devbuilds.in/templates",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: "https://devbuilds.in/ui",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: "https://devbuilds.in/contact",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: "https://devbuilds.in/about",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
+  const pages = [
+    { path: "", priority: 1 },
+    { path: "/services", priority: 0.9 },
+    ...SERVICES.map(({ slug }) => ({ path: `/services/${slug}`, priority: 0.8 })),
+    { path: "/work", priority: 0.8 },
+    ...PROJECTS.map(({ slug }) => ({ path: `/work/${slug}`, priority: 0.6 })),
+    { path: "/studio", priority: 0.6 },
+    { path: "/contact", priority: 0.6 },
+    { path: "/labs", priority: 0.4 },
+    { path: "/templates", priority: 0.4 },
+    { path: "/ui", priority: 0.4 },
+    { path: "/about", priority: 0.3 },
   ];
+
+  return pages.map(({ path, priority }) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority,
+  }));
 }

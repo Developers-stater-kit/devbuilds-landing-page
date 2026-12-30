@@ -1,6 +1,7 @@
 import { SidebarNav, GroupedTemplates } from "@/components/landingpage/templates-layout/sidebar-nav";
 import { MobileSidebar } from "@/components/landingpage/templates-layout/mobile-sidebar";
 import React from "react";
+import { LegacyShell } from "@/components/landingpage/legacy-shell";
 import { SectionWrapper } from "@/components/landingpage/container";
 import { getAllTemplates } from "./templates/action";
 
@@ -29,6 +30,7 @@ export default async function Layout({
   }, {} as GroupedTemplates);
 
   return (
+    <LegacyShell>
     <SectionWrapper borders={{ left: true, right: true }}>
       <div className="container mx-auto md:grid md:grid-cols-[220px_minmax(0,1fr)] md:gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10 px-4 md:px-6 mt-14 mb-16 pt-20 min-h-screen">
         <aside className="-ml-2 hidden w-full shrink-0 md:block border-r-2 border-dashed border-border">
@@ -45,5 +47,6 @@ export default async function Layout({
         </main>
       </div>
     </SectionWrapper>
+    </LegacyShell>
   );
 }

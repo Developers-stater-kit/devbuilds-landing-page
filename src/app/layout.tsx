@@ -1,79 +1,45 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter, Kalam } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Inter, Kalam } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import AppProvider from "./Provider";
-import { NavBar } from "@/components/landingpage/nav-bar";
-import { ScalesContainer } from "@/components/ui/scales";
-import Footer from "@/components/landingpage/footer";
-import { Container, LayoutContainer, SectionWrapper } from "@/components/landingpage/container";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/studio/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const geistSans = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-instrument-serif",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
+// Only the older pages (/templates, /ui, /about) use these, so they are not preloaded.
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", preload: false });
+const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono", preload: false });
 const kalam = Kalam({
   subsets: ["latin"],
   weight: ["300", "400", "700"],
   variable: "--font-kalam-variable",
+  preload: false,
 });
 
+const TITLE = "DevBuilds Studio | Websites, apps and automation";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://devbuilds.in"),
-  alternates: {
-    canonical: "/",
-  },
-  title: {
-    default: "DevBuilds — The Stack, The Templates, The Team",
-    template: "%s | DevBuilds",
-  },
-  description:
-    "DevBuilds is a dev agency that ships launch-ready templates, and full stack products. From idea to live product — we've got every piece.",
-  keywords: [
-    "dev agency",
-    "web development agency",
-    "Next.js agency",
-    "DevKit CLI",
-    "landing page templates",
-    "SaaS development",
-    "MVP development India",
-    "full stack development",
-  ],
-  authors: [{ name: "DevBuilds", url: "https://devbuilds.in" }],
-  creator: "DevBuilds",
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://devbuilds.in",
-    siteName: "DevBuilds",
-    title: "DevBuilds — The Stack, The Templates, The Team",
-    description:
-      "Dev agency that ships open source tools, launch-ready templates, and full stack products.",
-    images: [
-      {
-        url: "/og-image.png", // create a 1200x630 image
-        width: 1200,
-        height: 630,
-        alt: "DevBuilds",
-      },
-    ],
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: TITLE,
+    description: SITE_DESCRIPTION,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "DevBuilds — The Stack, The Templates, The Team",
-    description:
-      "Dev agency that ships open source tools, launch-ready templates, and full stack products.",
-    images: ["/og-image.png"],
-    creator: "@devbuilds", // your Twitter handle
-  },
+  twitter: { card: "summary", title: TITLE, description: SITE_DESCRIPTION },
   robots: {
     index: true,
     follow: true,
@@ -87,47 +53,39 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+const ORGANIZATION = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+};
+
+/**
+ * Marks a first visit to the homepage before anything is painted, so the preloader never
+ * flashes in late. Add ?intro=1 to the address to see it again.
+ */
+const MARK_FIRST_VISIT = `(function(){try{
+if(location.pathname!=="/"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var again=new URLSearchParams(location.search).get("intro")==="1";
+if(again||!localStorage.getItem("devbuilds-seen"))document.documentElement.dataset.intro="";
+localStorage.setItem("devbuilds-seen","1");
+}catch(e){}})()`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={cn("font-sans", inter.variable)}
-    >
+    <html lang="en" suppressHydrationWarning className={cn("font-sans", inter.variable)}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: MARK_FIRST_VISIT }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "DevBuilds",
-              url: "https://devbuilds.in",
-              sameAs: [
-                "https://x.com/debojeetbuilds",
-              ]
-            })
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION) }}
         />
       </head>
       <body
-        className={`[&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] ${geistSans.variable} ${geistMono.variable} ${kalam.variable} antialiased`}
+        className={`${geistSans.variable} ${instrumentSerif.variable} ${geistMono.variable} ${kalam.variable} antialiased`}
       >
-        <AppProvider>
-          <NavBar />
-          {children}
-        </AppProvider>
-        <div className="w-full border-t-2 ">
-          <LayoutContainer classname="border-x-2 border-dashed">
-            <SectionWrapper borders={{ left: true, right: true }}>
-              <Footer />
-            </SectionWrapper>
-          </LayoutContainer>
-        </div>
+        {children}
       </body>
     </html>
   );

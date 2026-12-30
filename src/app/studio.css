@@ -1,0 +1,194 @@
+/* DevBuilds Studio design tokens. Source: the design handoff, tokens.css.
+   Sections pick one theme class; components read only the names a theme sets. */
+
+:root {
+  --size-display: 44px;
+  --size-title: 32px;
+  --size-body: 17px;
+  --size-small: 14px;
+  --gutter: 20px;
+  --corner-panel: 28px;
+  --corner-card: 18px;
+}
+
+@media (min-width: 47.5625rem) {
+  :root {
+    --size-display: 88px;
+    --size-title: 48px;
+    --size-body: 18px;
+    --gutter: 64px;
+    --corner-panel: 40px;
+    --corner-card: 24px;
+  }
+}
+
+.theme-forest {
+  --bg: #19251f;
+  --text: #f5f4ef;
+  --quiet: #aeb8ac;
+  --highlight: #c6df9b;
+  --line: #34463c;
+  --surface: #22312a;
+  --dot: #c6df9b;
+  --button: #c6df9b;
+  --button-text: #19251f;
+  --button-dot: #19251f;
+  --button-hover-text: #f5f4ef;
+  --second-fill: #c6df9b;
+  --second-hover-text: #19251f;
+  --error: #f0b7a0;
+}
+
+.theme-ivory {
+  --bg: #f5f4ef;
+  --text: #19251f;
+  --quiet: #55625a;
+  --highlight: #4f6b45;
+  --line: #d8d9d0;
+  --surface: #ffffff;
+  --dot: #78966b;
+  --button: #19251f;
+  --button-text: #f5f4ef;
+  --button-dot: #c6df9b;
+  --button-hover-text: #19251f;
+  --second-fill: #78966b;
+  --second-hover-text: #19251f;
+  --error: #8c3524;
+}
+
+.theme-stone {
+  --bg: #d8d9d0;
+  --text: #19251f;
+  --quiet: #4a564f;
+  --highlight: #435c3a;
+  --line: #bdc0b4;
+  --surface: #f5f4ef;
+  --dot: #78966b;
+  --button: #19251f;
+  --button-text: #f5f4ef;
+  --button-dot: #c6df9b;
+  --button-hover-text: #19251f;
+  --second-fill: #78966b;
+  --second-hover-text: #19251f;
+  --error: #8c3524;
+}
+
+.theme-lime {
+  --bg: #c6df9b;
+  --text: #19251f;
+  --quiet: #2f3d33;
+  --highlight: #19251f;
+  --line: #a6c27a;
+  --surface: #e4f0c9;
+  --dot: #19251f;
+  --button: #19251f;
+  --button-text: #f5f4ef;
+  --button-dot: #f5f4ef;
+  --button-hover-text: #19251f;
+  --second-fill: #19251f;
+  --second-hover-text: #f5f4ef;
+  --error: #8c3524;
+}
+
+@theme inline {
+  /* 760px and below is mobile; 1000px and below uses the menu button. */
+  --breakpoint-mid: 47.5625rem;
+  --breakpoint-wide: 62.5625rem;
+
+  --font-ui: var(--font-geist-sans), Arial, sans-serif;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+
+  --text-display: var(--size-display);
+  --text-display--line-height: 1;
+  --text-title: var(--size-title);
+  --text-title--line-height: 1.06;
+  --text-body: var(--size-body);
+  --text-body--line-height: 1.5;
+  --text-small: var(--size-small);
+  --text-small--line-height: 1.45;
+
+  --color-ivory: #f5f4ef;
+  --color-forest: #19251f;
+  --color-forest-raised: #22312a;
+  --color-forest-line: #34463c;
+  --color-green: #78966b;
+  --color-lime: #c6df9b;
+  --color-stone: #d8d9d0;
+
+  --color-canvas: var(--bg);
+  --color-ink: var(--text);
+  --color-quiet: var(--quiet);
+  --color-highlight: var(--highlight);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-dot: var(--dot);
+  --color-error: var(--error);
+
+  --spacing-gutter: var(--gutter);
+  --radius-panel: var(--corner-panel);
+  --radius-card: var(--corner-card);
+  --radius-media: 16px;
+  --radius-field: 14px;
+
+  --ease-settle: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-swing: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-sending: sending 800ms cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  --animate-hop: hop 1100ms;
+
+  @keyframes sending {
+    to {
+      transform: translateX(56px);
+    }
+  }
+
+  @keyframes hop {
+    0%, 100% { transform: none; }
+    8% { transform: scale(1.15, 0.8); }
+    30% { transform: translateY(-150px); }
+    52% { transform: translateY(0) scale(1.12, 0.84); }
+    68% { transform: translateY(-52px); }
+    82% { transform: translateY(0) scale(1.06, 0.93); }
+    91% { transform: translateY(-12px); }
+  }
+}
+
+@layer base {
+  .theme-forest,
+  .theme-ivory,
+  .theme-stone,
+  .theme-lime {
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  /* The page behind the site, seen when a phone scrolls past the edge. */
+  html:has(.studio),
+  body:has(.studio) {
+    background: #19251f;
+  }
+
+  .studio :focus-visible {
+    outline: 3px solid var(--highlight);
+    outline-offset: 3px;
+  }
+
+  .studio :where(b, strong) {
+    font-weight: 500;
+  }
+
+  .studio :where(button, summary) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio *,
+  .studio *::before,
+  .studio *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    animation: none !important;
+  }
+}

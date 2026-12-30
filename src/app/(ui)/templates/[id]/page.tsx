@@ -3,7 +3,7 @@ import { TypographyH1, TypographyH3, TypographyP } from "@/components/Typography
 import { Github, Globe, Terminal } from "lucide-react";
 import Link from "next/link";
 import { CopyButton } from "@/components/ui/copy-button";
-import { Notfound2 } from "@/app/not-found";
+import { Notfound2 } from "@/components/landingpage/template-not-found";
 import { div } from "motion/react-client";
 
 export default async function TemplatePage({
